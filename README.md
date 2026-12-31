@@ -1,1 +1,41 @@
 # AtomBox website
+
+The one-page site for AtomBox (`play.atombox.fun`). Plain HTML, CSS and JavaScript. No build step.
+
+| File | What it does |
+| --- | --- |
+| `index.html` | All the text and sections, in page order |
+| `style.css` | The look. Colors are at the very top |
+| `site.js` | Copy button, lightning, live status, countdown, map, ore blocks, screenshots, leaderboards |
+| `img/`, `fonts/` | Pictures and fonts. The Doom, arena and world pictures are renders of the real map |
+| `credits.html` | Music credits. Keep it: some songs require it |
+| `_headers` | Cache and security rules, read by Cloudflare Pages |
+
+## Your first change
+
+Open `style.css` on GitHub, press the pencil, and find this line near the top:
+
+```css
+--gold:#ffc02e;
+```
+
+Change the color code, for example to `#ff4d3d` for red. The buttons and the join section follow it.
+Choose "Create a new branch" when you save, and Cloudflare builds a preview of it.
+
+## Look at it on your computer
+
+```
+python -m http.server 8000
+```
+
+Then open http://localhost:8000.
+
+## Deploy
+
+Cloudflare Pages, connected to this repo: framework preset "None", empty build command, output directory `/`.
+Every pull request gets its own preview link. Merging to `main` updates the live site.
+
+## Still to do
+
+- **Leaderboards** use sample scores. See the `TODO` in `site.js`.
+- **Screenshots**: replace both files in `img/`: `shot-name.webp` (1600x900) and `shot-name-960.webp` (960x540).

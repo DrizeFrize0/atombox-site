@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AtomBox: Marvel BoxPvP Minecraft server</title>
+<meta name="description" content="AtomBox is a Marvel BoxPvP Minecraft server. Mine, gear up, pick a side and fight around a giant Doom. IP: play.atombox.fun">
+<link rel="canonical" href="https://atombox.fun/">
+<meta name="theme-color" content="#04110f">
+
+<!-- Link previews (Discord, TikTok, X) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AtomBox">
+<meta property="og:title" content="AtomBox: Marvel BoxPvP">
+<meta property="og:description" content="Pick a side. Last one standing. IP: play.atombox.fun">
+<meta property="og:url" content="https://atombox.fun/">
+<meta property="og:image" content="https://atombox.fun/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The AtomBox logo beside the giant Doom statue, fist raised">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" as="image" href="img/doom.webp" fetchpriority="high">
+<link rel="preload" href="fonts/saira-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#join">Skip to how to join</a>
+
+<!-- 1. First screen, with the live status -->
+<header class="hero" id="top">
+  <img class="sky" src="img/sky.webp" alt="" width="240" height="150">
+  <svg class="bolt" aria-hidden="true"><path fill="#d8ffe0"/></svg>
+  <div class="doom"><img src="img/doom.webp" width="1300" height="1300" alt="The giant Doom statue on the AtomBox map, fist raised, eyes glowing green"></div>
+  <nav aria-label="Main"><a href="#map">Map</a><a href="#join">How to join</a><a href="#rules">Rules</a><a href="https://discord.gg/cdVDQe6wFq">Discord</a></nav>
+  <div class="pitch">
+    <h1><img src="img/logo.webp" alt="AtomBox" width="640" height="478"></h1>
+    <p class="tag">Marvel BoxPvP.<br>Pick a side. Last one standing.</p>
+    <div class="go"><button class="copy" type="button">Copy play.atombox.fun</button><a class="dc" href="https://discord.gg/cdVDQe6wFq">Join the Discord</a></div>
+    <p class="state" id="state"></p>
+  </div>
+</header>
+
+<main>
+<!-- 2. The map. Pin positions are at the top of site.js -->
+<section class="map" id="map">
+  <div class="say">
+    <h2>One arena. Seven mines. Doom in the middle.</h2>
+    <p>You drop off a ship and fly in. Mine ore, sell it, buy better gear, and take everyone else's spot. That's BoxPvP.</p>
+  </div>
+  <div class="stage" id="stage">
+    <div class="plane"><img src="img/arena.webp" srcset="img/arena-960.webp 960w, img/arena.webp 1680w" sizes="(max-width:820px) 174vw, 100vw" alt="The whole AtomBox arena: a giant Doom statue ringed by seven mines, on four coloured quarters" width="1680" height="1050" loading="lazy"><button class="pin" type="button" data-pin="wood" data-text="The easy start. It fills back up every 10 minutes." aria-pressed="false"><i style="--n:0"></i><b>Wood</b></button><button class="pin" type="button" data-pin="copper" data-text="Next to the red side. Full again every 10 minutes." aria-pressed="false"><i style="--n:1"></i><b>Copper</b></button><button class="pin" type="button" data-pin="iron" data-text="Tucked behind Doom, so people forget to check it. 10 minutes." aria-pressed="false"><i style="--n:2"></i><b>Iron</b></button><button class="pin" type="button" data-pin="gold" data-text="Right in the open. You mine here with one eye on your back. 10 minutes." aria-pressed="false"><i style="--n:3"></i><b>Gold</b></button><button class="pin" type="button" data-pin="diamond" data-text="Refills every 20 minutes. Everyone knows when." aria-pressed="false"><i style="--n:4"></i><b>Diamond</b></button><button class="pin" type="button" data-pin="emerald" data-text="On the Latveria side. Refills every 20 minutes." aria-pressed="false"><i style="--n:5"></i><b>Emerald</b></button><button class="pin" type="button" data-pin="netherite" data-text="The smallest mine, at Doom's feet. Refills every 20 minutes. Expect company." aria-pressed="false"><i style="--n:6"></i><b>Netherite</b></button></div>
+    <p class="note" id="note" role="status">Tap a mine to fly to it.</p>
+  </div>
+</section>
+
+<!-- 3. The four worlds -->
+<section class="worlds" id="sides">
+  <div class="say"><h2>Pick a side</h2><p>Each corner of the arena has a ring in the wall. Fly through it and you're in another world.</p></div>
+  <div class="sides"><button class="side" type="button" data-side="avengers" aria-expanded="false"><img src="img/avengers.webp" alt="" width="640" height="960" loading="lazy"><span><b>Avengers</b><em><strong>New York.</strong> City streets around one glass tower. Good cover, nowhere to run.</em></span></button><button class="side" type="button" data-side="latveria" aria-expanded="true"><img src="img/latveria.webp" alt="" width="640" height="960" loading="lazy"><span><b>Doom</b><em><strong>Latveria.</strong> A dark castle over a flooded village, with a fighting deck on the roof.</em></span></button><button class="side" type="button" data-side="asteroid" aria-expanded="false"><img src="img/asteroid.webp" alt="" width="640" height="960" loading="lazy"><span><b>X-Men</b><em><strong>Asteroid M.</strong> Red rock in deep space, joined by thin bridges. Two small mines, one long fall.</em></span></button><button class="side" type="button" data-side="planet" aria-expanded="false"><img src="img/planet.webp" alt="" width="640" height="960" loading="lazy"><span><b>Fantastic Four</b><em><strong>The alien planet.</strong> Blue domes under a ringed world. Two small mines hide in the plants.</em></span></button></div>
+</section>
+
+<!-- 4. What you do -->
+<section class="loop">
+  <div class="dig">
+    <h2><span>Mine it.</span> <span>Wear it.</span> <span>Fight for it.</span></h2>
+    <p id="haul" role="status">Three taps break a block. Go on.</p>
+    <div class="ores"><button class="ore" type="button" style="--n:0" data-ore="wood" aria-label="Mine wood"><i></i></button><button class="ore" type="button" style="--n:1" data-ore="copper" aria-label="Mine copper"><i></i></button><button class="ore" type="button" style="--n:2" data-ore="iron" aria-label="Mine iron"><i></i></button><button class="ore" type="button" style="--n:3" data-ore="gold" aria-label="Mine gold"><i></i></button><button class="ore" type="button" style="--n:4" data-ore="diamond" aria-label="Mine diamond"><i></i></button><button class="ore" type="button" style="--n:5" data-ore="emerald" aria-label="Mine emerald"><i></i></button><button class="ore" type="button" style="--n:6" data-ore="netherite" aria-label="Mine netherite"><i></i></button></div>
+    <dl>
+      <div><dt>Hero sets</dt><dd>Sell ore for coins and buy a full set. Gambit's comes with his staff.</dd></div>
+      <div><dt>King of the hill</dt><dd>Every few hours the hill opens. Hold it to win, while everyone tries to push you off.</dd></div>
+      <div><dt>Duels</dt><dd>One against one in a closed arena, with a kit or your own gear.</dd></div>
+      <div><dt>Elytra fights</dt><dd>Everybody flies. Getting away is hard, and so is landing the hit.</dd></div>
+    </dl>
+  </div>
+  <img class="gambit" src="img/kits.webp" alt="Gambit in purple armor, holding his staff, at his shop on the server" width="540" height="750" loading="lazy">
+</section>
+
+<!-- 5. Real screenshots: img/shot-name-960.webp (small) and img/shot-name.webp (full size) -->
+<section class="shots" id="shots">
+  <div class="say"><h2>Straight from the server</h2><p>Real screenshots. Tap one to see all of it.</p></div>
+  <div class="strip"><button class="shot" type="button" data-text="The ship above the arena. Walk into the portal if you're new, or jump."><img src="img/shot-spawn-960.webp" data-full="img/shot-spawn.webp" alt="Spawn on the AtomBox server" width="960" height="540" loading="lazy"><b>Spawn</b></button><button class="shot" type="button" data-text="A warm cabin with its own mines. Sell ore and grab your first gear."><img src="img/shot-starter-960.webp" data-full="img/shot-starter.webp" alt="Starter area on the AtomBox server" width="960" height="540" loading="lazy"><b>Starter area</b></button><button class="shot" type="button" data-text="Rings in the walls lead to the four worlds. Fly through one."><img src="img/shot-arena-960.webp" data-full="img/shot-arena.webp" alt="The arena on the AtomBox server" width="960" height="540" loading="lazy"><b>The arena</b></button><button class="shot" type="button" data-text="It is always night here. He is always watching."><img src="img/shot-doom-960.webp" data-full="img/shot-doom.webp" alt="Doom at night on the AtomBox server" width="960" height="540" loading="lazy"><b>Doom at night</b></button><button class="shot" type="button" data-text="No exit. Type /spawn to get out."><img src="img/shot-death-960.webp" data-full="img/shot-death.webp" alt="Death room on the AtomBox server" width="960" height="540" loading="lazy"><b>Death room</b></button></div>
+</section>
+<dialog class="viewer" id="viewer" aria-label="Screenshot">
+  <img src="img/shot-doom-960.webp" alt="" width="1600" height="900" loading="lazy">
+  <div><p><b></b> <span></span></p><button type="button" data-go="-1">Back</button><button type="button" data-go="1">Next</button><button type="button" data-close>Close</button></div>
+</dialog>
+
+<!-- 6. Leaderboards. The rows come from site.js -->
+<section class="scores" id="leaderboards">
+  <div class="say"><h2>Get your name up there</h2><p>The top five hang on a board at spawn, where everyone lands. These are sample scores until the real ones are hooked up.</p></div>
+  <div class="board">
+    <div class="tabs" role="tablist" aria-label="Leaderboards">
+      <button role="tab" type="button" id="b-kills" aria-controls="scores" data-board="kills" aria-selected="true">Top kills</button>
+      <button role="tab" type="button" id="b-time" aria-controls="scores" data-board="time">Most played</button>
+    </div>
+    <div id="scores" role="tabpanel" aria-labelledby="b-kills" tabindex="0"><ol id="rows"></ol></div>
+  </div>
+</section>
+
+<!-- 7. How to join -->
+<section class="join" id="join">
+  <h2>You're three steps away</h2>
+  <ol>
+    <li><h3>Open Minecraft Java</h3><p>Version 26.3 works best. Other Java versions can connect, but custom items may look wrong.</p></li>
+    <li><h3>Add the server</h3><p>Go to Multiplayer, press Add Server and paste the IP.</p><button class="copy dark" type="button">Copy play.atombox.fun</button></li>
+    <li><h3>Join and jump</h3><p>Accept the resource pack, because the sets and coins need it. Then walk off the ship.</p></li>
+  </ol>
+</section>
+
+<!-- 8. Rules and questions -->
+<section class="faq" id="rules">
+  <h2>Rules and questions</h2>
+  <div>
+    <details name="faq" open><summary>What are the rules?</summary><ul>
+      <li>No cheating: no hacked clients, x-ray or macros.</li>
+      <li>No abusing bugs. Report them with a ticket on Discord.</li>
+      <li>No hate, threats or harassment.</li>
+      <li>No spam or advertising.</li>
+      <li>Don't share personal info, yours or anyone else's.</li>
+      <li>Staff have the final say. To appeal, open a ticket.</li></ul></details>
+    <details name="faq"><summary>What is BoxPvP?</summary><p>Everyone fights in one closed arena. You mine ore inside it, trade up to better gear and try to stay alive while everyone else does the same.</p></details>
+    <details name="faq"><summary>It's asking me for a password. Why?</summary><p>It protects your name, so nobody else can join as you. Follow the message on screen, and don't reuse a password from anywhere else.</p></details>
+    <details name="faq"><summary>Can I play on Bedrock?</summary><p>Not right now. AtomBox is a Java Edition server.</p></details>
+    <details name="faq"><summary>How do I report someone?</summary><p>Open a ticket on Discord and add a screenshot or clip.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <img class="sky" src="img/sky.webp" alt="" width="240" height="150" loading="lazy">
+  <img class="mark" src="img/logo.webp" alt="AtomBox" width="640" height="478" loading="lazy">
+  <p class="tag">Doom is waiting.</p>
+  <div class="go"><button class="copy" type="button">Copy play.atombox.fun</button><a class="dc" href="https://discord.gg/cdVDQe6wFq">Join the Discord</a></div>
+  <p class="small">Not affiliated with Marvel or Mojang. <a href="credits.html">Music credits</a></p>
+</footer>
+
+<!-- Phones only: shows up once the first screen is gone -->
+<div class="dock" id="dock" inert><button class="copy" type="button">Copy play.atombox.fun</button><a href="https://discord.gg/cdVDQe6wFq">Discord</a></div>
+</body>
+</html>
