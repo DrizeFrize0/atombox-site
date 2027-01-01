@@ -1,6 +1,10 @@
 // ---- Settings you may want to change ----
 const IP = 'play.atombox.fun';
-const OPENS = new Date('2027-01-01T00:00:00+03:00'); // before this the page counts down, after it shows who is online
+const OPENS = new Date('2027-01-01T18:00:00+03:00'); // before this the page counts down, after it shows who is online
+
+// King of the hill runs every 3 hours, counted from when the server started, so the page can't know the exact time.
+// Once the server runs it at fixed hours, list them here in Amman time and the page counts down, e.g. [0, 3, 6, 9, 12, 15, 18, 21]
+const KOTH_HOURS = [];
 
 // TODO: REAL LEADERBOARD DATA. Everything below is made up.
 // To make it real: have the server (or AtomBot) write a public JSON file in this same shape, then load it here.
@@ -132,32 +136,43 @@ addEventListener('resize', fly);
 const sides = $$('.side');
 for (const s of sides) s.addEventListener('click', () => { for (const o of sides) o.setAttribute('aria-expanded', o === s); });
 
-// ---- Ore blocks: three taps break one, then it grows back ----
-const haul = {};
-for (const ore of $$('.ore')) {
-  let hits = 0;
-  ore.addEventListener('click', () => {
-    if (hits > 2) return;
-    ore.dataset.hits = ++hits;
-    if (hits < 3) return;
-    const name = ore.dataset.ore;
-    haul[name] = (haul[name] ?? 0) + 1;
-    $('#haul').textContent = `You mined ${Object.entries(haul).map(([n, c]) => `${c} ${n}`).join(', ')}. In game, someone would be behind you by now.`;
-    if (!calm) burst(ore);
-    setTimeout(() => { hits = 0; delete ore.dataset.hits; }, 1100);
-  });
+// ---- Next event: the opening first, King of the hill after that ----
+function nextEvent() {
+  const now = Date.now();
+  let when = OPENS.getTime(), name = 'Next up: the grand opening', text = `The server opens for everyone. Save the IP now: ${IP}`;
+  if (now >= when) {
+    name = 'Next up: King of the hill';
+    text = 'The hill opens in the arena. Hold it while everyone tries to push you off.';
+    const day = Math.floor((now + 3 * 3600e3) / 86400e3) * 86400e3 - 3 * 3600e3; // midnight in Amman
+    when = [0, 1].flatMap((d) => KOTH_HOURS.map((h) => day + (d * 24 + h) * 3600e3)).sort((x, y) => x - y).find((t) => t > now);
+  }
+  const s = Math.floor((when - now) / 1000);
+  const two = (n) => String(Math.floor(n)).padStart(2, '0');
+  $('#next-name').textContent = name;
+  $('#next-text').textContent = text;
+  $('#next-clock').textContent = when ? `${two(s / 3600)}:${two((s / 60) % 60)}:${two(s % 60)}` : 'Every 3 hours';
 }
-function burst(ore) {
-  for (let i = 0; i < 12; i++) {
-    const bit = document.createElement('u');
-    bit.style.backgroundPosition = `${-(ore.style.getPropertyValue('--n') * 96 + Math.random() * 80)}px ${-Math.random() * 80}px`;
-    bit.style.left = bit.style.top = '45%';
-    ore.append(bit);
-    const x = (Math.random() - 0.5) * 170, y = -40 - Math.random() * 70;
-    bit.animate([{ transform: 'none' }, { transform: `translate(${x * 0.6}px,${y}px) rotate(90deg)`, offset: 0.4 }, { transform: `translate(${x}px,130px) rotate(200deg)`, opacity: 0 }],
-      { duration: 750, easing: 'ease-out' }).onfinish = () => bit.remove();
+nextEvent();
+setInterval(nextEvent, 1000);
+
+// ---- Discord preview ----
+const rooms = $$('.rooms button');
+function room(b) {
+  for (const x of rooms) {
+    x.setAttribute('aria-selected', x === b); x.tabIndex = x === b ? 0 : -1;
+    $(`#${x.getAttribute('aria-controls')}`).hidden = x !== b;
   }
 }
+rooms.forEach((b, i) => {
+  b.addEventListener('click', () => room(b));
+  b.addEventListener('keydown', (e) => {
+    const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    const next = rooms[(i + step + rooms.length) % rooms.length];
+    room(next); next.focus();
+  });
+});
 
 // ---- Screenshots ----
 const shots = $$('.shot');

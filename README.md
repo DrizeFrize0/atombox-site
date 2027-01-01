@@ -6,7 +6,7 @@ The one-page site for AtomBox (`play.atombox.fun`). Plain HTML, CSS and JavaScri
 | --- | --- |
 | `index.html` | All the text and sections, in page order |
 | `style.css` | The look. Colors are at the very top |
-| `site.js` | Copy button, lightning, live status, countdown, map, ore blocks, screenshots, leaderboards |
+| `site.js` | Copy button, lightning, live status, countdown, map, next event, Discord preview, screenshots, leaderboards |
 | `img/`, `fonts/` | Pictures and fonts. The Doom, arena and world pictures are renders of the real map |
 | `credits.html` | Music credits. Keep it: some songs require it |
 | `_headers` | Cache and security rules, read by Cloudflare Pages |
@@ -37,5 +37,6 @@ Every pull request gets its own preview link. Merging to `main` updates the live
 
 ## Still to do
 
+- **King of the hill countdown**: fill in `KOTH_HOURS` at the top of `site.js` once it runs at fixed hours.
 - **Leaderboards** use sample scores. See the `TODO` in `site.js`.
 - **Screenshots**: replace both files in `img/`: `shot-name.webp` (1600x900) and `shot-name-960.webp` (960x540).
