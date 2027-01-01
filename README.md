@@ -4,10 +4,10 @@ The one-page site for AtomBox (`play.atombox.fun`). Plain HTML, CSS and JavaScri
 
 | File | What it does |
 | --- | --- |
-| `index.html` | All the text and sections, in page order |
+| `index.html` | All the text |
 | `style.css` | The look. Colors are at the very top |
-| `site.js` | Copy button, lightning, live status, countdown, map, next event, Discord preview, screenshots, leaderboards |
-| `img/`, `fonts/` | Pictures and fonts. The Doom, arena and world pictures are renders of the real map |
+| `site.js` | Copy button, countdown, live player count, videos |
+| `img/`, `fonts/`, `video/` | Pictures, fonts and the clips. The clips are real footage from the server |
 | `credits.html` | Music credits. Keep it: some songs require it |
 | `_headers` | Cache and security rules, read by Cloudflare |
 | `wrangler.jsonc`, `.assetsignore` | Tell Cloudflare what to put online |
@@ -36,8 +36,7 @@ Then open http://localhost:8000.
 A Cloudflare Worker named `atombox-site`, connected to this repo under Settings > Builds: branch `main`, empty build command, deploy command `npx wrangler deploy`.
 Merging to `main` updates the live site.
 
-## Still to do
+## Videos
 
-- **King of the hill countdown**: fill in `KOTH_HOURS` at the top of `site.js` once it runs at fixed hours.
-- **Leaderboards** use sample scores. See the `TODO` in `site.js`.
-- **Screenshots**: replace both files in `img/`: `shot-name.webp` (1600x900) and `shot-name-960.webp` (960x540).
+`video/doom.mp4`, `planet.mp4` and `fight.mp4` are the three slanted clips on computers. `video/phone.mp4` is the one video phones get.
+To swap a clip, replace the file with a vertical 720x1280 mp4 of the same name, and its still picture `img/clip-name.webp`.
