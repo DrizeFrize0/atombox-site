@@ -142,7 +142,20 @@ dd{margin:6px 0 0}
 #rows li>:first-child,#rows b{font:800 28px/1 Saira,Impact,sans-serif}
 @keyframes row{from{transform:translateX(-40px);opacity:0}}
 
-/* ---- 7. Join ---- */
+/* ---- 7. Store ---- */
+.store{padding:0 0 120px}
+.slabs{list-style:none;margin:50px 0 0;padding:0 5vw;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:end}
+.slab{padding:34px 30px 38px;color:#10131a}
+.slab h3{margin:0 0 24px}
+.slab h3 img{height:66px;width:auto;max-width:100%;object-fit:contain;object-position:0 50%;image-rendering:pixelated}
+.slab ul{margin:0;padding-left:20px;font-weight:650}
+.slab ul li{margin:5px 0}
+.gold{background:var(--gold);min-height:270px}
+.diamond{background:#58dbe6;min-height:350px}
+.netherite{background:#4b3a52;color:var(--bone);min-height:430px}
+.store>.small{margin-top:26px;padding:0 5vw}
+
+/* ---- 8. Join ---- */
 .join{background:var(--gold);color:#2a1000;padding:110px 5vw 120px;clip-path:polygon(0 0,100% 5vw,100% 100%,0 calc(100% - 5vw));padding-block:calc(5vw + 70px)}
 .join ol{list-style:none;counter-reset:s;margin:54px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:40px 5vw}
 .join li{counter-increment:s}
@@ -151,7 +164,7 @@ dd{margin:6px 0 0}
 .join p{margin:12px 0 20px;max-width:34ch;font-weight:600}
 .join :focus-visible{outline-color:#2a1000}
 
-/* ---- 8. Rules ---- */
+/* ---- 9. Rules ---- */
 .faq{display:grid;grid-template-columns:1fr 1.5fr;gap:7vw;padding:120px 5vw}
 .faq h2{font-size:clamp(42px,5vw,72px)}
 details{border-bottom:2px solid var(--storm)}
@@ -224,6 +237,10 @@ footer .go{justify-content:center}
   .shot b{font-size:19px;padding:7px 11px 8px}
   .scores,.faq{padding:80px 22px}
   #rows li{width:calc(100% - var(--i)*3%);padding:12px 14px;grid-template-columns:36px 1fr auto}
+  .store{padding-bottom:80px}
+  .slabs{grid-template-columns:1fr;padding:0;gap:0;margin-top:30px}
+  .slab{min-height:0;padding:28px 22px 32px}
+  .store>.small{padding:0 22px}
   .join{padding:calc(5vw + 60px) 22px}
   .join ol{grid-template-columns:1fr}
   .join li{display:grid;grid-template-columns:70px 1fr}
