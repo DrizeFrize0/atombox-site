@@ -1,6 +1,6 @@
 // ---- Settings you may want to change ----
 const IP = 'play.atombox.fun';
-const OPENS = new Date('2027-01-01T00:00:00+03:00'); // before this the page counts down, after it shows who is online
+const OPENS = new Date('2027-01-01T18:00:00+03:00'); // before this the page counts down, after it shows who is online
 
 // TODO: REAL LEADERBOARD DATA. Everything below is made up.
 // To make it real: have the server (or AtomBot) write a public JSON file in this same shape, then load it here.
