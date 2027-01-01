@@ -1,0 +1,8 @@
+# Files in the repo that are not part of the website
+.git
+.gitignore
+.wrangler
+node_modules
+README.md
+wrangler.jsonc
+.assetsignore

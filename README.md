@@ -9,7 +9,8 @@ The one-page site for AtomBox (`play.atombox.fun`). Plain HTML, CSS and JavaScri
 | `site.js` | Copy button, lightning, live status, countdown, map, next event, Discord preview, screenshots, leaderboards |
 | `img/`, `fonts/` | Pictures and fonts. The Doom, arena and world pictures are renders of the real map |
 | `credits.html` | Music credits. Keep it: some songs require it |
-| `_headers` | Cache and security rules, read by Cloudflare Pages |
+| `_headers` | Cache and security rules, read by Cloudflare |
+| `wrangler.jsonc`, `.assetsignore` | Tell Cloudflare what to put online |
 
 ## Your first change
 
@@ -20,7 +21,7 @@ Open `style.css` on GitHub, press the pencil, and find this line near the top:
 ```
 
 Change the color code, for example to `#ff4d3d` for red. The buttons and the join section follow it.
-Choose "Create a new branch" when you save, and Cloudflare builds a preview of it.
+Choose "Create a new branch" when you save, then open a pull request and merge it to put it live.
 
 ## Look at it on your computer
 
@@ -32,8 +33,8 @@ Then open http://localhost:8000.
 
 ## Deploy
 
-Cloudflare Pages, connected to this repo: framework preset "None", empty build command, output directory `/`.
-Every pull request gets its own preview link. Merging to `main` updates the live site.
+A Cloudflare Worker named `atombox-site`, connected to this repo under Settings > Builds: branch `main`, empty build command, deploy command `npx wrangler deploy`.
+Merging to `main` updates the live site.
 
 ## Still to do
 
