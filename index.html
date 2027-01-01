@@ -63,23 +63,33 @@
   <div class="sides"><button class="side" type="button" data-side="avengers" aria-expanded="false"><img src="img/avengers.webp" alt="" width="640" height="960" loading="lazy"><span><b>Avengers</b><em><strong>New York.</strong> City streets around one glass tower. Good cover, nowhere to run.</em></span></button><button class="side" type="button" data-side="latveria" aria-expanded="true"><img src="img/latveria.webp" alt="" width="640" height="960" loading="lazy"><span><b>Doom</b><em><strong>Latveria.</strong> A dark castle over a flooded village, with a fighting deck on the roof.</em></span></button><button class="side" type="button" data-side="asteroid" aria-expanded="false"><img src="img/asteroid.webp" alt="" width="640" height="960" loading="lazy"><span><b>X-Men</b><em><strong>Asteroid M.</strong> Red rock in deep space, joined by thin bridges. Two small mines, one long fall.</em></span></button><button class="side" type="button" data-side="planet" aria-expanded="false"><img src="img/planet.webp" alt="" width="640" height="960" loading="lazy"><span><b>Fantastic Four</b><em><strong>The alien planet.</strong> Blue domes under a ringed world. Two small mines hide in the plants.</em></span></button></div>
 </section>
 
-<!-- 4. What you do -->
-<section class="loop">
-  <div class="dig">
-    <h2><span>Mine it.</span> <span>Wear it.</span> <span>Fight for it.</span></h2>
-    <p id="haul" role="status">Three taps break a block. Go on.</p>
-    <div class="ores"><button class="ore" type="button" style="--n:0" data-ore="wood" aria-label="Mine wood"><i></i></button><button class="ore" type="button" style="--n:1" data-ore="copper" aria-label="Mine copper"><i></i></button><button class="ore" type="button" style="--n:2" data-ore="iron" aria-label="Mine iron"><i></i></button><button class="ore" type="button" style="--n:3" data-ore="gold" aria-label="Mine gold"><i></i></button><button class="ore" type="button" style="--n:4" data-ore="diamond" aria-label="Mine diamond"><i></i></button><button class="ore" type="button" style="--n:5" data-ore="emerald" aria-label="Mine emerald"><i></i></button><button class="ore" type="button" style="--n:6" data-ore="netherite" aria-label="Mine netherite"><i></i></button></div>
-    <dl>
-      <div><dt>Hero sets</dt><dd>Sell ore for coins and buy a full set. Gambit's comes with his staff.</dd></div>
-      <div><dt>King of the hill</dt><dd>Every few hours the hill opens. Hold it to win, while everyone tries to push you off.</dd></div>
-      <div><dt>Duels</dt><dd>One against one in a closed arena, with a kit or your own gear.</dd></div>
-      <div><dt>Elytra fights</dt><dd>Everybody flies. Getting away is hard, and so is landing the hit.</dd></div>
-    </dl>
-  </div>
-  <img class="gambit" src="img/kits.webp" alt="Gambit in purple armor, holding his staff, at his shop on the server" width="540" height="750" loading="lazy">
+<!-- 4. Next event. Times are at the top of site.js -->
+<section class="next" id="events">
+  <img class="sky" src="img/sky.webp" alt="" width="240" height="150" loading="lazy">
+  <h2 id="next-name">Next up: King of the hill</h2>
+  <p class="big" id="next-clock">Every 3 hours</p>
+  <p class="why" id="next-text">The hill opens in the arena. Hold it while everyone tries to push you off.</p>
+  <ul class="soon">
+    <li><img src="img/koth.png" alt="King of the hill" width="45" height="17" loading="lazy"><span>Every 3 hours</span></li>
+    <li><b>Giveaway</b><span>Coming soon</span></li>
+    <li><b>Server events</b><span>Coming soon</span></li>
+  </ul>
 </section>
 
-<!-- 5. Real screenshots: img/shot-name-960.webp (small) and img/shot-name.webp (full size) -->
+<!-- 5. Discord preview. The messages are examples -->
+<section class="talk" id="discord">
+  <div>
+    <h2>Talk from anywhere</h2>
+    <p>Our Discord is wired into the server. Chat with people who are playing, see who's on, and hear about giveaways first.</p>
+    <a class="join-dc" href="https://discord.gg/cdVDQe6wFq">Join the Discord</a>
+  </div>
+  <div class="chat">
+    <div class="rooms" role="tablist" aria-label="Discord channels"><button role="tab" type="button" id="c-server" aria-controls="p-server" aria-selected="false" tabindex="-1"><i aria-hidden="true">🟢</i>server-status</button><button role="tab" type="button" id="c-game" aria-controls="p-game" aria-selected="true" tabindex="0"><i aria-hidden="true">🎮</i>ingame-chat</button><button role="tab" type="button" id="c-board" aria-controls="p-board" aria-selected="false" tabindex="-1"><i aria-hidden="true">🏆</i>leaderboard</button><button role="tab" type="button" id="c-give" aria-controls="p-give" aria-selected="false" tabindex="-1"><i aria-hidden="true">🎉</i>giveaways</button></div>
+    <div class="room"><ul role="tabpanel" id="p-server" aria-labelledby="c-server" hidden><li><img src="img/bot.webp" alt="" width="96" height="96" loading="lazy"><p><b>AtomBot</b><small>bot</small><br>Server is online. Join with play.atombox.fun</p></li></ul><ul role="tabpanel" id="p-game" aria-labelledby="c-game"><li><i class="face" aria-hidden="true">O</i><p><b>Player_One</b><br>who is at the emerald mine</p></li><li><i class="face" aria-hidden="true">T</i><p><b>Player_Two</b><br>me. come try it</p></li><li><i class="face" aria-hidden="true">Y</i><p><b>You</b><br>What you write here shows up in the game.</p></li></ul><ul role="tabpanel" id="p-board" aria-labelledby="c-board" hidden><li><img src="img/bot.webp" alt="" width="96" height="96" loading="lazy"><p><b>AtomBot</b><small>bot</small><br>Top kills, K/D and playtime, straight from the server.</p></li></ul><ul role="tabpanel" id="p-give" aria-labelledby="c-give" hidden><li><img src="img/bot.webp" alt="" width="96" height="96" loading="lazy"><p><b>AtomBot</b><small>bot</small><br>First giveaway is coming soon. Press Enter when it drops.</p></li></ul><p class="fake">Example messages</p></div>
+  </div>
+</section>
+
+<!-- 6. Real screenshots: img/shot-name-960.webp (small) and img/shot-name.webp (full size) -->
 <section class="shots" id="shots">
   <div class="say"><h2>Straight from the server</h2><p>Real screenshots. Tap one to see all of it.</p></div>
   <div class="strip"><button class="shot" type="button" data-text="The ship above the arena. Walk into the portal if you're new, or jump."><img src="img/shot-spawn-960.webp" data-full="img/shot-spawn.webp" alt="Spawn on the AtomBox server" width="960" height="540" loading="lazy"><b>Spawn</b></button><button class="shot" type="button" data-text="A warm cabin with its own mines. Sell ore and grab your first gear."><img src="img/shot-starter-960.webp" data-full="img/shot-starter.webp" alt="Starter area on the AtomBox server" width="960" height="540" loading="lazy"><b>Starter area</b></button><button class="shot" type="button" data-text="Rings in the walls lead to the four worlds. Fly through one."><img src="img/shot-arena-960.webp" data-full="img/shot-arena.webp" alt="The arena on the AtomBox server" width="960" height="540" loading="lazy"><b>The arena</b></button><button class="shot" type="button" data-text="It is always night here. He is always watching."><img src="img/shot-doom-960.webp" data-full="img/shot-doom.webp" alt="Doom at night on the AtomBox server" width="960" height="540" loading="lazy"><b>Doom at night</b></button><button class="shot" type="button" data-text="No exit. Type /spawn to get out."><img src="img/shot-death-960.webp" data-full="img/shot-death.webp" alt="Death room on the AtomBox server" width="960" height="540" loading="lazy"><b>Death room</b></button></div>
@@ -89,7 +99,7 @@
   <div><p><b></b> <span></span></p><button type="button" data-go="-1">Back</button><button type="button" data-go="1">Next</button><button type="button" data-close>Close</button></div>
 </dialog>
 
-<!-- 6. Leaderboards. The rows come from site.js -->
+<!-- 7. Leaderboards. The rows come from site.js -->
 <section class="scores" id="leaderboards">
   <div class="say"><h2>Get your name up there</h2><p>The top five hang on a board at spawn, where everyone lands. These are sample scores until the real ones are hooked up.</p></div>
   <div class="board">
@@ -101,14 +111,14 @@
   </div>
 </section>
 
-<!-- 7. Store. Not open yet, so there are no prices or buy buttons -->
+<!-- 8. Store. Not open yet, so there are no prices or buy buttons -->
 <section class="store" id="store">
   <div class="say"><h2>Look rich. Win fair.</h2><p>The store opens soon with three ranks. They change how you look, never how hard you hit. Gear and coins are earned in the arena, not sold.</p></div>
   <ul class="slabs"><li class="slab gold"><h3><img src="img/rank-gold.png" alt="Gold" width="35" height="11" loading="lazy"></h3><ul><li>Gold badge</li><li>Gold name in chat and tab</li><li>Discord role</li></ul></li><li class="slab diamond"><h3><img src="img/rank-diamond.png" alt="Diamond" width="49" height="11" loading="lazy"></h3><ul><li>Diamond badge</li><li>Blue name in chat and tab</li><li>Your own join message</li><li>Wear any block with /hat</li></ul></li><li class="slab netherite"><h3><img src="img/rank-netherite.png" alt="Netherite" width="60" height="11" loading="lazy"></h3><ul><li>Netherite badge</li><li>Purple name in chat and tab</li><li>Everything in Diamond</li><li>Your own kill message</li><li>Private Discord channel</li></ul></li></ul>
   <p class="small">Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
 </section>
 
-<!-- 8. How to join -->
+<!-- 9. How to join -->
 <section class="join" id="join">
   <h2>You're three steps away</h2>
   <ol>
@@ -118,7 +128,7 @@
   </ol>
 </section>
 
-<!-- 9. Rules and questions -->
+<!-- 10. Rules and questions -->
 <section class="faq" id="rules">
   <h2>Rules and questions</h2>
   <div>
