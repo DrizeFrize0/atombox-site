@@ -1,8 +1,10 @@
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
-  Content-Security-Policy: default-src 'self'; connect-src 'self' https://api.mcstatus.io; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; connect-src 'self' https://api.mcstatus.io; style-src 'self' 'unsafe-inline'; media-src 'self' blob:; frame-ancestors 'none'
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
 /img/*
+  Cache-Control: public, max-age=86400
+/video/*
   Cache-Control: public, max-age=86400

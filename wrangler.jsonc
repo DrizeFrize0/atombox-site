@@ -1,0 +1,6 @@
+// Tells Cloudflare to serve this folder as the website. "name" must match the Worker's name in the dashboard.
+{
+  "name": "atombox-site",
+  "compatibility_date": "2026-12-30",
+  "assets": { "directory": "./", "not_found_handling": "404-page" }
+}
